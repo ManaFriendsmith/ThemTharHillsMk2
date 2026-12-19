@@ -8,3 +8,7 @@ require("prototypes/items-fluids")
 require("prototypes/recipes")
 require("prototypes/technology")
 require("prototypes/scrap-compat")
+
+if mods["AdequateAlternatives"] then
+    require("prototypes/adequate-alternatives")
+end

@@ -109,3 +109,17 @@ if mods["pf-beacon-rework"] then
         end
     end
 end
+
+if mods["AdequateAlternatives"] then
+    if mods["IfNickelMk2"] then
+        if misc.difficulty > 1 then
+            rm.RemoveIngredient("quadcopter-robot-frame", "advanced-circuit", 99999)
+            rm.AddIngredient("quadcopter-robot-frame", "transceiver", 1)
+
+            if not data.raw.item["tracker"] then
+                rm.RemoveIngredient("frying-robot-flame", "electronic-circuit", 99999)
+                rm.AddIngredient("frying-robot-flame", "transceiver", 2)
+            end
+        end
+    end
+end
