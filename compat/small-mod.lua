@@ -122,4 +122,13 @@ if mods["AdequateAlternatives"] then
             end
         end
     end
+
+    if mods["LasingAroundMk2"] and misc.difficulty > 1 then
+        rm.RemoveIngredient("balloon-robot-frame", "electronic-circuit", 99999)
+        rm.AddIngredient("balloon-robot-frame", "transceiver", 1)
+
+        if misc.difficulty == 3 then
+            rm.ReplaceIngredientProportional("chinese-lesbian-wedding", "processing-unit", "integrated-circuit", 10)
+        end
+    end
 end

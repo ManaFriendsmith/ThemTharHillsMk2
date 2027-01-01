@@ -10,7 +10,7 @@ local function localised_technology_name(tech)
     return { "?", {"technology-name." .. tech}, {"", {"technology-name." .. string.sub(tech, 1, #tech - 2)}, " ", string.sub(tech, -1)} }
 end
 
-data.raw["mod-data"]["adequate-alternatives-techs"].data["turntable-splitter"] = {name="turntable-splitter", weight=5, vulcanus=5}
+data.raw["mod-data"]["adequate-alternatives-techs"].data["fine-cable"] = {name="fine-cable", weight=10, vulcanus=5, fulgora=5}
 data.raw["mod-data"]["adequate-alternatives-techs"].data["nitroglycerin"] = {name="nitroglycerin", weight=5, gleba=5, combat=5}
 data.raw["mod-data"]["adequate-alternatives-techs"].data["depleted-battery"] = {name="depleted-battery", weight=10, fulgora=5, gleba=5}
 data.raw["mod-data"]["adequate-alternatives-techs"].data["nested-circuit"] = {name="nested-circuit", weight=10, fulgora=10}
@@ -20,14 +20,14 @@ data.raw["mod-data"]["adequate-alternatives-techs"].data["control-bus"] = {name=
 data:extend({
     {
         type = "recipe",
-        name = "turntable-splitter",
+        name = "fine-cable",
         icons = {
             {
-                icon = "__base__/graphics/icons/splitter.png",
+                icon = "__base__/graphics/icons/copper-cable.png",
                 icon_size = 64
             },
             {
-                icon = "__ThemTharHillsMk2__/graphics/icons/stepper-motor.png",
+                icon = "__ThemTharHillsMk2__/graphics/icons/gold-plate.png",
                 icon_size = 64,
                 scale = 0.25,
                 shift = {8, -8}
@@ -37,25 +37,69 @@ data:extend({
         enabled = false,
         allow_as_intermediate = false,
         allow_decomposition = false,
-        energy_required = 1,
+        energy_required = 0.5,
         auto_recycle=false,
         ingredients = {
-            { type = "item", name = "transport-belt", amount = 2 },
-            { type = "item", name = "stepper-motor", amount = 2 }
+            { type = "item", name = "gold-plate", amount = 1 }
         },
         results = {
-            {type="item", name="splitter", amount=1}
-        }
+            {type="item", name="copper-cable", amount=3}
+        },
+        allow_productivity = true,
+        lasermill_vanilla = { helium = -1, unlock = "fine-cable" },
+        lasermill_dlc = { helium = -1, unlock = "fine-cable" },
     },
     {
         type = "technology",
-        name = "turntable-splitter",
-        icon = "__base__/graphics/technology/logistics-1.png",
+        name = "fine-cable",
+        icon = "__base__/graphics/technology/electronics.png",
         icon_size = 256,
-        prerequisites = {"gold-electronics"},
+        prerequisites = {"gold-processing"},
         unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
         effects = {
-            {type = "unlock-recipe", recipe="turntable-splitter"}
+            {type = "unlock-recipe", recipe="fine-cable"}
+        },
+        enabled = false
+    },
+
+    {
+        type = "recipe",
+        name = "direct-gold",
+        icons = {
+            {
+                icon = "__ThemTharHillsMk2__/graphics/icons/gold-plate.png",
+                icon_size = 64
+            },
+            {
+                icon = "__ThemTharHillsMk2__/graphics/icons/gold-ore.png",
+                icon_size = 64,
+                scale = 0.25,
+                shift = {8, -8}
+            }
+        },
+        categories = { "smelting" },
+        enabled = false,
+        allow_as_intermediate = false,
+        allow_decomposition = false,
+        energy_required = 6.4,
+        auto_recycle=false,
+        ingredients = {
+            { type = "item", name = "gold-ore", amount = 2 }
+        },
+        results = {
+            {type="item", name="gold-plate", amount=1}
+        },
+        allow_productivity = true
+    },
+    {
+        type = "technology",
+        name = "direct-gold",
+        icon = "__ThemTharHillsMk2__/graphics/technology/gold-processing.png",
+        icon_size = 256,
+        prerequisites = {"gold-processing"},
+        unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+        effects = {
+            {type = "unlock-recipe", recipe="direct-gold"}
         },
         enabled = false
     },
@@ -131,7 +175,8 @@ data:extend({
         results = {
             {type="item", name="explosives", amount=2}
         },
-        allow_productivity = true
+        allow_productivity = true,
+        crafting_machine_tint = data.raw.recipe["explosives"].crafting_machine_tint
     },
     {
         type = "technology",
@@ -329,11 +374,103 @@ data:extend({
 })
 
 if misc.difficulty > 1 then
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["turntable-splitter"] = {name="turntable-splitter", weight=5, vulcanus=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["radiocomputer"] = {name="radiocomputer", weight=5, fulgora=10}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["landline-transceiver"] = {name="landline-transceiver", weight=5, fulgora=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["encased-cable"] = {name="encased-cable", weight=5, fulgora=10, vulcanus=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["precision-inserter"] = {name="precision-inserter", weight=3, fulgora=5, gleba=5}
 
+    if misc.difficulty == 3 or mods["IfNickelMk2"] then
+        data.raw["mod-data"]["adequate-alternatives-techs"].data["automated-motor-pack"] = { name = "automated-motor-pack", weight = 3, fulgora = 5, vulcanus = 5 }
+
+        data:extend({
+            {
+                type = "recipe",
+                name = "automated-motor-pack",
+                icons = {
+                    {
+                        icon = "__base__/graphics/icons/automation-science-pack.png",
+                        icon_size = 64
+                    },
+                    {
+                        icon = "__ThemTharHillsMk2__/graphics/icons/stepper-motor.png",
+                        icon_size = 64,
+                        scale = 0.25,
+                        shift = {8, -8}
+                    }
+                },
+                categories = { "crafting" },
+                enabled = false,
+                allow_as_intermediate = false,
+                allow_decomposition = false,
+                energy_required = 20,
+                auto_recycle=false,
+                ingredients = {
+                    { type = "item", name = "stepper-motor", amount = 1 },
+                    { type = "item", name = "semiboloid-stator", amount = 1 }
+                },
+                results = {
+                    {type="item", name="automation-science-pack", amount=5}
+                }
+            },
+            {
+                type = "technology",
+                name = "automated-motor-pack",
+                icon = "__base__/graphics/technology/automation-science-pack.png",
+                icon_size = 256,
+                prerequisites = {"gold-electronics"},
+                unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+                effects = {
+                    {type = "unlock-recipe", recipe="automated-motor-pack"}
+                },
+                enabled = false
+            }
+        })
+    end
+
     data:extend({
+        {
+            type = "recipe",
+            name = "turntable-splitter",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/splitter.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__ThemTharHillsMk2__/graphics/icons/stepper-motor.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 1,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "transport-belt", amount = 2 },
+                { type = "item", name = "stepper-motor", amount = 2 }
+            },
+            results = {
+                {type="item", name="splitter", amount=1}
+            }
+        },
+        {
+            type = "technology",
+            name = "turntable-splitter",
+            icon = "__base__/graphics/technology/logistics-1.png",
+            icon_size = 256,
+            prerequisites = {"gold-electronics"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="turntable-splitter"}
+            },
+            enabled = false
+        },
+
         {
             type = "recipe",
             name = "radiocomputer",
@@ -378,6 +515,49 @@ if misc.difficulty > 1 then
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
                 {type = "unlock-recipe", recipe="radiocomputer"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "landline-transceiver",
+            icons = {
+                {
+                    icon = "__ThemTharHillsMk2__/graphics/icons/transceiver.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__base__/graphics/icons/medium-electric-pole.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 8,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "integrated-circuit", amount = 4 },
+                { type = "item", name = "medium-electric-pole", amount = 1 }
+            },
+            results = {
+                {type="item", name="transceiver", amount=2}
+            },
+            lasermill_dlc = { helium = -1, unlock = "landline-transceiver" }
+        },
+        {
+            type = "technology",
+            name = "landline-transceiver",
+            icon = "__ThemTharHillsMk2__/graphics/technology/gold-electronics.png",
+            icon_size = 256,
+            prerequisites = {"processing-unit"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="landline-transceiver"}
             },
             enabled = false
         },
@@ -525,6 +705,99 @@ if misc.difficulty > 1 then
 end
 
 if misc.difficulty == 3 then
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["ion-thruster-coil"] = {name="ion-thruster-coil", weight=5, fulgora=5}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["resonance-transceiver"] = {name="resonance-transceiver", weight=10, fulgora=5}
+
+    data:extend({
+        {
+            type = "recipe",
+            name = "ion-thruster-coil",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/rocket-fuel.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__ThemTharHillsMk2__/graphics/icons/semiboloid-stator.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = { 8, -8 }
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 1,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "semiboloid-stator", amount = 1 },
+                { type = "item", name = "battery",           amount = 1 }
+            },
+            results = {
+                { type = "item", name = "rocket-fuel", amount = 1 }
+            },
+            lasermill_dlc = { helium = -1, unlock = "ion-thruster-coil" },
+            allow_productivity = true
+        },
+        {
+            type = "technology",
+            name = "ion-thruster-coil",
+            icon = "__base__/graphics/technology/rocket-fuel.png",
+            icon_size = 256,
+            prerequisites = { "battery", "gold-electronics" },
+            unit = { time = 1, count = 1, ingredients = { { "dummy-tech-point", 1 } } },
+            effects = {
+                { type = "unlock-recipe", recipe = "ion-thruster-coil" }
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "resonance-transceiver",
+            icons = {
+                {
+                    icon = "__ThemTharHillsMk2__/graphics/icons/transceiver.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__ThemTharHillsMk2__/graphics/icons/semiboloid-stator.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = { 8, -8 }
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 3,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "semiboloid-stator", amount = 2 },
+                { type = "item", name = "advanced-circuit",  amount = 1 }
+            },
+            results = {
+                { type = "item", name = "transceiver", amount = 1 }
+            },
+            lasermill_dlc = { helium = -1, unlock = "resonance-transceiver" },
+            allow_productivity = true
+        },
+        {
+            type = "technology",
+            name = "resonance-transceiver",
+            icon = "__ThemTharHillsMk2__/graphics/technology/gold-electronics.png",
+            icon_size = 256,
+            prerequisites = { "battery", "gold-electronics" },
+            unit = { time = 1, count = 1, ingredients = { { "dummy-tech-point", 1 } } },
+            effects = {
+                { type = "unlock-recipe", recipe = "resonance-transceiver" }
+            },
+            enabled = false
+        }
+    })
+
     if mods["BrassTacksMk2"] then
         data.raw["mod-data"]["adequate-alternatives-techs"].data["segregated-circuit"] = { name = "segregated-circuit", weight = 5, fulgora = 6, vulcanus = 2 }
         data.raw["mod-data"]["adequate-alternatives-techs"].data["semiboloid-rotor"] = { name = "semiboloid-rotor", weight = 5, fulgora = 10 }
@@ -630,11 +903,11 @@ if misc.difficulty == 3 then
                 name = "differentiated-circuit",
                 icons = {
                     {
-                        icon = "__ThemTharHillsMk2__/graphics/icons/stepper-motor.png",
+                        icon = "__ThemTharHillsMk2__/graphics/icons/integrated-circuit.png",
                         icon_size = 64
                     },
                     {
-                        icon = "__BrimStuff__/graphics/icons/differential-girdlespring.png",
+                        icon = "__BrimStuffMk2__/graphics/icons/differential-girdlespring.png",
                         icon_size = 64,
                         scale = 0.25,
                         shift = {8, -8}
@@ -687,9 +960,16 @@ if mods["space-age"] then
         rm.AddRecipeCategory("gilded-wire", "electromagnetics")
     end
 
+    rm.AddRecipeCategory("ion-thruster-coil", "electromagnetics")
+    rm.AddRecipeCategory("resonance-transceiver", "electromagnetics")
+
     if misc.difficulty == 3 then
         data.raw["mod-data"]["adequate-alternatives-techs"].data["stable-inserter"] = {name="stable-inserter", weight=5, gleba=5, late=5}
         data.raw["mod-data"]["adequate-alternatives-techs"].data["induction-capacitor"] = {name="induction-capacitor", weight=5, fulgora=10}
+
+        tm.AddUnlock("rocket-fuel-productivity", {type="change-recipe-productivity", recipe="ion-thruster-coil", change=0.1, hidden=true})
+        tm.AddUnlock("ion-thruster-coil",
+            { type = "nothing", icon = "__AdequateAlternatives__/graphics/icons/productivity-up.png", icon_size = 64, effect_description = { "adequate-alternatives-still-gets-productivity", { "recipe-name.ion-thruster-coil" }, localised_technology_name("rocket-fuel-productivity") } })
 
         data:extend({
             {
